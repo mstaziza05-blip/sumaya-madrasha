@@ -758,17 +758,21 @@
         <div class="form-row">
           <div class="form-group">
             <label>ছাত্র নাকি ছাত্রী *</label>
-            <select id="admitGender" required><option value="ছাত্র" selected>ছাত্র</option><option value="ছাত্রী">ছাত্রী</option></select>
+            <select id="admitGender" required><option value="ছাত্রী" selected>ছাত্রী</option><option value="ছাত্র">ছাত্র</option></select>
           </div>
           <div class="form-group">
             <label>শ্রেণি *</label>
             <select id="admitClass" required>
               <option value="">নির্বাচন করুন</option>
-              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
             </select>
           </div>
         </div>
         <div class="form-row">
+<div class="form-group"><label>জন্ম তারিখ</label><input type="date" id="admitDob"></div>
+<div class="form-group"><label>জন্মনিবন্ধন নম্বর (শুধু ইংরেজি সংখ্যা)</label><input type="text" id="admitBirthReg" inputmode="numeric" maxlength="17" oninput="enforceEnglishDigits(this)"></div>
+</div>
+<div class="form-row">
           <div class="form-group"><label>পিতার নাম (শুধু বাংলা)</label><input type="text" id="admitFather" oninput="enforceBanglaOnly(this, 'পিতার নাম শুধু বাংলায় লিখুন।', 'admitStatus')"></div>
           <div class="form-group"><label>মাতার নাম (শুধু বাংলা)</label><input type="text" id="admitMother" oninput="enforceBanglaOnly(this, 'মাতার নাম শুধু বাংলায় লিখুন।', 'admitStatus')"></div>
         </div>
@@ -818,7 +822,8 @@
         <button type="button" id="subTabTeacherRegBtn" class="sub-tab-btn" onclick="switchListSubTab('teacherReg')">শিক্ষক নিবন্ধন</button>
       </div>
       <div id="listSectionStudents">
-        <div class="manual" style="margin-bottom:10px;"><input type="text" id="searchStudent" placeholder="নাম, ID বা শ্রেণি দিয়ে খুঁজুন..." oninput="renderStudentList()"><button class="sm-btn" onclick="loadStudents()">রিফ্রেশ</button></div>
+        <select id="listClass" onchange="renderStudentList()" style="width:100%;margin-bottom:8px;"></select>
+<div class="manual" style="margin-bottom:10px;"><input type="text" id="searchStudent" placeholder="নাম, ID বা শ্রেণি দিয়ে খুঁজুন..." oninput="renderStudentList()"><button class="sm-btn" onclick="loadStudents()">রিফ্রেশ</button></div>
         <div id="studentList"></div>
       </div>
       <div id="listSectionTc" style="display:none;">
@@ -999,7 +1004,7 @@
         <label>শ্রেণি</label>
         <select id="reportClass">
           <option value="">সব শ্রেণি</option>
-          <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+          <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
         </select>
       </div>
       <div class="btn-row no-print">
@@ -1249,7 +1254,7 @@
           <div class="form-group">
             <label>শ্রেণি</label>
             <select id="rateClassSelect" onchange="syncRateInputFromMap()">
-              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
             </select>
           </div>
           <div class="form-group">
@@ -1293,7 +1298,7 @@
             <label>শ্রেণি নির্বাচন করুন</label>
             <select id="resClassSelect" onchange="onResultClassChange()">
               <option value="">-- সকল শ্রেণি --</option>
-              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
             </select>
           </div>
           <div class="form-group">
@@ -1422,7 +1427,7 @@
             <label>শ্রেণি ফিল্টার</label>
             <select id="dueFeesClass">
               <option value="">সব শ্রেণি</option>
-              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
             </select>
           </div>
         </div>
@@ -1441,7 +1446,7 @@
             <label>শ্রেণি নির্বাচন করুন</label>
             <select id="admitCardClassSelect" onchange="renderBatchAdmitCards()">
               <option value="">-- শ্রেণি নির্বাচন করুন --</option>
-              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
             </select>
           </div>
           <div class="form-group">
@@ -1468,7 +1473,7 @@
             <label>শ্রেণি নির্বাচন করুন</label>
             <select id="tcClassSelect" onchange="renderTcClassStudents()">
               <option value="">-- শ্রেণি নির্বাচন করুন --</option>
-              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
+              <option value="Play">Play</option><option value="Nursery">Nursery</option><option value="Class 1">Class 1</option><option value="Class 2">Class 2</option><option value="Class 3">Class 3</option><option value="আরবি জামাত">আরবি জামাত</option><option value="হেফজ খানা">হেফজ খানা</option><option value="Class 4-উর্দু">Class 4-উর্দু</option><option value="Class 5-ফার্সি">Class 5-ফার্সি</option><option value="Class 6-মিজান">Class 6-মিজান</option><option value="Class 7-নাহবেমীর">Class 7-নাহবেমীর</option><option value="হেদায়েতেন্নাহু">হেদায়েতেন্নাহু</option><option value="সরহে বেকায়া">সরহে বেকায়া</option>
             </select>
           </div>
           <div class="form-group">
@@ -1658,14 +1663,15 @@
     const presentRows = Array.isArray(currentStats.teacherAttendance) ? currentStats.teacherAttendance : [];
     const presentIds = new Set(presentRows.map(t => normalizeIdKey(t && t.id)).filter(Boolean));
     const presentNames = new Set(presentRows.map(t => String((t && t.name) || '').trim().toLowerCase()).filter(Boolean));
-    const absentTeachers = activeTeachers.filter(t => {
+    const offToday = !!(window.isOffDay && isOffDay(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date())));
+    const absentTeachers = offToday ? [] : activeTeachers.filter(t => {
       const idMatch = normalizeIdKey(t && t.id) && presentIds.has(normalizeIdKey(t && t.id));
       const nameMatch = String((t && t.name) || '').trim().toLowerCase() && presentNames.has(String((t && t.name) || '').trim().toLowerCase());
       return !idMatch && !nameMatch;
     });
     const totalCount = typeof currentStats.teacherTotal === 'number' ? currentStats.teacherTotal : activeTeachers.length;
     const presentCount = typeof currentStats.teacherPresent === 'number' ? currentStats.teacherPresent : presentRows.length;
-    const absentCount = Math.max(0, totalCount - presentCount);
+    const absentCount = offToday ? 0 : Math.max(0, totalCount - presentCount);
 
     document.getElementById('dashTeacherTotalCard').textContent = totalCount;
     document.getElementById('dashTeacherPresentCard').textContent = presentCount;
@@ -1678,6 +1684,7 @@
     const absentBox = document.getElementById('teacherAbsentList');
     if (!absentBox) return;
     if (!activeTeachers.length) { absentBox.innerHTML = '<p style="font-size:13px; color:#64748b; margin:0;">শিক্ষকদের তালিকা লোড হচ্ছে...</p>'; return; }
+    if (offToday) { absentBox.innerHTML = '<p style="font-size:13px;">আজ স্কুল ছুটি।</p>'; return; }
     if (!absentTeachers.length) { absentBox.innerHTML = '<p style="font-size:13px; color:#16a34a; font-weight:bold; margin:0;">আজ সকল শিক্ষক-শিক্ষিকা উপস্থিত আছেন।</p>'; return; }
     absentBox.innerHTML = absentTeachers.map(t => {
       const phone = resolveTeacherMobile(t);
@@ -1735,7 +1742,7 @@
       const phone = resolveStudentMobile(s);
       const callBtn = phone ? `<a class="call-btn" href="tel:${phone}">📞 কল</a>` : `<span class="call-btn disabled">নম্বর নেই</span>`;
       return `<div class="student-item"><img class="student-avatar" src="${s.photoUrl || FALLBACK_AVATAR}" onerror="this.src='${FALLBACK_AVATAR}'"><div class="student-info"><strong>${s.name || 'নাম নেই'}</strong><small>ID: ${s.id || '-'} | শ্রেণি: ${s.cls || '-'} | রোল: ${s.roll || '-'}</small><br><small style="color:#0f355c; font-weight:600;">${phone ? 'অভিভাবক: ' + phone : 'অভিভাবক নম্বর নেই'}</small></div>${callBtn}</div>`;
-    }).join('') : '<p style="color:#16a34a; font-weight:bold; margin:6px 0;">আজ কোনো শিক্ষার্থী অনুপস্থিত নেই।</p>';
+    }).join('') : '<p style="color:#16a34a; font-weight:bold; margin:6px 0;">' + (window.isOffDay && isOffDay(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date())) ? 'আজ স্কুল ছুটি।' : 'আজ কোনো শিক্ষার্থী অনুপস্থিত নেই।') + '</p>';
     modal.classList.add('open');
   }
   function closeAbsentModal() { const modal = document.getElementById('absentModal'); if (modal) modal.classList.remove('open'); }
@@ -1816,7 +1823,7 @@
 
   function buildFallbackReportFromLoadedData(month, type, cls) {
     const isTeacher = type === 'teachers';
-    const workingDays = month === new Date().toISOString().slice(0, 7) ? 1 : 0;
+    const workingDays = month === new Date().toISOString().slice(0, 7) && !(window.isOffDay && isOffDay(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date()))) ? 1 : 0;
     if (isTeacher) {
       const activeTeachers = allTeachers.filter(t => (t.status || 'Active').toLowerCase() !== 'released');
       const presentSet = new Set((currentStats.teacherAttendance || []).map(t => normalizeIdKey(t && t.id)).filter(Boolean));
@@ -2028,7 +2035,7 @@
 
   async function submitAdmission(event) {
     event.preventDefault(); syncAutoStudentId();
-    const payload = { action: 'admit', id: normalizeId(admitId.value), name: admitName.value.trim(), gender: admitGender.value, father: admitFather.value.trim(), mother: admitMother.value.trim(), cls: admitClass.value, roll: normalizeId(admitRoll.value), section: admitSection.value, mobile: normalizeId(admitMobile.value), address: admitAddress.value.trim(), admitDate: admitDate.value, photoBase64: admitPhotoBase64 };
+    const payload = { action: 'admit', id: normalizeId(admitId.value), name: admitName.value.trim(), gender: admitGender.value, dob: admitDob.value, birthReg: admitBirthReg.value.trim(), father: admitFather.value.trim(), mother: admitMother.value.trim(), cls: admitClass.value, roll: normalizeId(admitRoll.value), section: admitSection.value, mobile: normalizeId(admitMobile.value), address: admitAddress.value.trim(), admitDate: admitDate.value, photoBase64: admitPhotoBase64 };
     const res = await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
     const data = await res.json();
     if (!data.success) { playTechBeep('error'); setStatus(data.message, false, 'admitStatus'); return; }
@@ -2078,8 +2085,37 @@
   }
   function renderStudentList() {
     const q = (searchStudent.value || '').trim().toLowerCase();
-    const list = allStudents.filter(s => (s.status || 'Active').toLowerCase() !== 'released' && (!q || `${s.id} ${s.name} ${s.cls}`.toLowerCase().includes(q)));
-    studentList.innerHTML = list.map(s => `<div class="student-item"><img class="student-avatar" src="${s.photoUrl || FALLBACK_AVATAR}" onerror="this.src='${FALLBACK_AVATAR}'"><div class="student-info"><strong>${s.name}</strong><small>ID: ${s.id} | ${s.cls}</small></div><button class="danger-btn sm-btn" onclick="openReleaseModal('student','${s.id}','${s.name}')">TC দিন</button></div>`).join('');
+    const sel = document.getElementById('listClass');
+    if (!sel.options.length) {
+      const src = [...document.querySelectorAll('select')].find(x => x !== sel && [...x.options].some(o => o.value === 'Class 3'));
+      sel.innerHTML = '<option value="">শ্রেণি নির্বাচন করুন</option>' + [...src.options].filter(o => o.value).map(o => `<option value="${o.value}">${o.text}</option>`).join('');
+    }
+    const cls = sel.value;
+    if (!cls && !q) { studentList.innerHTML = '<p>শ্রেণি নির্বাচন করলে ছাত্র-ছাত্রীর তালিকা দেখাবে।</p>'; return; }
+    const list = allStudents.filter(s => (s.status || 'Active').toLowerCase() !== 'released' && (!cls || normalizeClassKey(s.cls) === normalizeClassKey(cls)) && (!q || `${s.id} ${s.name} ${s.cls}`.toLowerCase().includes(q))).sort((a, b) => (Number(a.roll) || 9999) - (Number(b.roll) || 9999));
+    studentList.innerHTML = list.map(s => `<div class="student-item"><img class="student-avatar" src="${s.photoUrl || FALLBACK_AVATAR}" onerror="this.src='${FALLBACK_AVATAR}'"><div class="student-info" style="cursor:pointer" onclick="showPerson('student','${s.id}')"><strong>${s.name}</strong><small>ID: ${s.id} | ${s.cls}</small></div><button class="danger-btn sm-btn" onclick="openReleaseModal('student','${s.id}','${s.name}')">TC দিন</button></div>`).join('') || '<p>কোনো ছাত্র-ছাত্রী পাওয়া যায়নি।</p>';
+  }
+  function showPerson(type, id) {
+    const p = (type === 'student' ? allStudents : allTeachers).find(x => String(x.id) === String(id));
+    if (!p) return;
+    const common = [['পিতা', 'father'], ['মাতা', 'mother'], ['মোবাইল', 'mobile'], ['ঠিকানা', 'address']];
+    const fields = [['ID', 'id'], ['নাম', 'name']].concat(type === 'student'
+      ? [['শ্রেণি', 'cls'], ['শাখা', 'section'], ['রোল', 'roll'], ['লিঙ্গ', 'gender'], ['জন্ম তারিখ', 'dob'], ['জন্ম নিবন্ধন', 'birthReg'], ...common, ['ভর্তির তারিখ', 'admitDate']]
+      : [['পদবি', 'role'], ['বিষয়', 'subject'], ...common, ['যোগদানের তারিখ', 'joinDate'], ['মূল বেতন', 'baseSalary']]).concat([['অবস্থা', 'status']]);
+    const box = document.createElement('div');
+    box.className = 'no-print';
+    box.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow:auto;padding:16px';
+    box.innerHTML = '<div class="card" style="max-width:480px;margin:auto"><img class="student-avatar" alt=""><div></div><button type="button" class="success-btn">বন্ধ করুন</button></div>';
+    const img = box.querySelector('img');
+    img.onerror = () => { img.onerror = null; img.src = FALLBACK_AVATAR; };
+    img.src = p.photoUrl || FALLBACK_AVATAR;
+    fields.forEach(([label, key]) => {
+      const row = document.createElement('p');
+      row.textContent = label + ': ' + (p[key] || '-');
+      box.firstChild.children[1].appendChild(row);
+    });
+    box.onclick = e => { if (e.target === box || e.target.tagName === 'BUTTON') box.remove(); };
+    document.body.appendChild(box);
   }
   function renderTcList() {
     const q = (searchTcStudent.value || '').trim().toLowerCase();
@@ -2089,7 +2125,7 @@
   function renderTeacherList() {
     const q = (searchTeacher.value || '').trim().toLowerCase();
     const list = allTeachers.filter(t => (t.status || 'Active').toLowerCase() !== 'released' && (!q || `${t.id} ${t.name} ${t.subject}`.toLowerCase().includes(q)));
-    teacherList.innerHTML = list.map(t => `<div class="student-item"><img class="student-avatar" src="${t.photoUrl || FALLBACK_AVATAR}" onerror="this.src='${FALLBACK_AVATAR}'"><div class="student-info"><strong>${t.name}</strong><small>ID: ${t.id} | ${t.role || ''} | ${t.baseSalary || 0}৳</small></div><button class="danger-btn sm-btn" onclick="openReleaseModal('teacher','${t.id}','${t.name}')">রিলিজ</button></div>`).join('');
+    teacherList.innerHTML = list.map(t => `<div class="student-item"><img class="student-avatar" src="${t.photoUrl || FALLBACK_AVATAR}" onerror="this.src='${FALLBACK_AVATAR}'"><div class="student-info" style="cursor:pointer" onclick="showPerson('teacher','${t.id}')"><strong>${t.name}</strong><small>ID: ${t.id} | ${t.role || ''} | ${t.baseSalary || 0}৳</small></div><button class="danger-btn sm-btn" onclick="openReleaseModal('teacher','${t.id}','${t.name}')">রিলিজ</button></div>`).join('');
   }
   function openReleaseModal(type, id, name) { releaseTargetType = type; releaseTargetId = id; releaseTargetText.textContent = `${name} (${id}) রিলিজ?`; releaseDate.value = new Date().toISOString().slice(0, 10); releaseModal.classList.add('open'); }
   function closeReleaseModal() { releaseModal.classList.remove('open'); }
@@ -2435,7 +2471,7 @@
     const clsSel = document.getElementById('resClassSelect');
     if (!clsSel) return;
     const prev = clsSel.value;
-    const baseClasses = ['Play','Nursery','Class 1','Class 2','Class 3','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
+    const baseClasses = ['Play','Nursery','Class 1','Class 2','Class 3','আরবি জামাত','হেফজ খানা','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
     const dynamicClasses = activeStudents.map(s => String(s.cls || '').trim()).filter(Boolean);
     const seen = new Set();
     const merged = [];
@@ -2503,8 +2539,11 @@
     { name: 'বাংলা', marks: '', max: 100 },
     { name: 'ইংরেজি', marks: '', max: 100 },
     { name: 'গণিত', marks: '', max: 100 },
-    { name: 'বিজ্ঞান', marks: '', max: 100 },
-    { name: 'ধর্ম', marks: '', max: 100 }
+    { name: 'আরবি', marks: '', max: 100 },
+    { name: 'হাদিস', marks: '', max: 100 },
+    { name: 'কালিমা ও মাসাইল', marks: '', max: 100 },
+    { name: 'দুয়া', marks: '', max: 100 },
+    { name: 'সাধারণ জ্ঞান', marks: '', max: 100 }
   ];
   function ensureDefaultResultRows() { renderResultSubjectRows(); }
   function addResultSubjectRow() { resultSubjects.push({ name: '', marks: '', max: 100 }); renderResultSubjectRows(); }
@@ -2679,7 +2718,7 @@
   function idcPopulateClasses() {
     const sel = document.getElementById('idcClassSelect'); if (!sel) return;
     const current = sel.value, classes = new Map(), counts = {};
-    ['Play','Nursery','Class 1','Class 2','Class 3','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'].forEach(c => classes.set(normalizeClassKey(c), c));
+    ['Play','Nursery','Class 1','Class 2','Class 3','আরবি জামাত','হেফজ খানা','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'].forEach(c => classes.set(normalizeClassKey(c), c));
     idcActiveStudents().forEach(s => {
       const k = normalizeClassKey(s.cls); if (!k) return;
       if (!classes.has(k)) classes.set(k, s.cls);
@@ -2908,7 +2947,7 @@
 
   function syncAdmitAndTcClassOptions() {
     const activeStudents = getActiveStudentsList();
-    const baseClasses = ['Play','Nursery','Class 1','Class 2','Class 3','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
+    const baseClasses = ['Play','Nursery','Class 1','Class 2','Class 3','আরবি জামাত','হেফজ খানা','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
     const dynamicClasses = activeStudents.map(s => String(s.cls || '').trim()).filter(Boolean);
     const seen = new Set();
     const merged = [];
@@ -3294,7 +3333,7 @@
 (() => {
   const $ = id => document.getElementById(id), esc = escapeHtml, key = normalizeClassKey;
   const active = () => allStudents.filter(s => (s.status || 'Active').toLowerCase() !== 'released');
-  const CLASSES = ['Play','Nursery','Class 1','Class 2','Class 3','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
+  const CLASSES = ['Play','Nursery','Class 1','Class 2','Class 3','আরবি জামাত','হেফজ খানা','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
   const opts = list => list.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('');
   const classOpts = '<option value="">-- শ্রেণি নির্বাচন করুন --</option>' + opts(CLASSES.map(c => [c, c]));
   const inClass = c => active().filter(s => key(s.cls) === key(c)).sort((a, b) => (parseInt(a.roll, 10) || 9999) - (parseInt(b.roll, 10) || 9999));
@@ -3307,10 +3346,12 @@
   };
   pane('promote', `<h4>⬆️ শ্রেণি উন্নীতকরণ</h4>
     <select id="prClass">${classOpts}</select>
-    <p style="font-size:12px">যে আগের শ্রেণিতেই থাকবে তার টিক তুলে দিন। সরহে বেকায়া উত্তীর্ণরা TC তালিকায় যাবে।</p>
+    <p style="font-size:12px">যে আগের শ্রেণিতেই থাকবে তার টিক তুলে দিন।</p>
     <div id="prList"></div>
+    <p>আপনি এই ছাত্র-ছাত্রীদের কোন শ্রেণিতে উন্নীতকরণ করতে চান?</p>
+    <select id="prTo">${classOpts}<option value="উত্তীর্ণ">উত্তীর্ণ (TC তালিকায় যাবে)</option></select>
     <input type="password" id="prPin" placeholder="Admin PIN">
-    <button type="button" id="prBtn" class="success-btn">পরের শ্রেণিতে উন্নীত করুন</button>`);
+    <button type="button" id="prBtn" class="success-btn">ওকে, উন্নীত করুন</button>`);
   pane('history', `<h4>📒 ফি ইতিহাস</h4>
     <select id="fhClass">${classOpts}</select><select id="fhStudent"></select>
     <input type="password" id="fhPin" placeholder="Admin PIN">
@@ -3349,12 +3390,14 @@
   $('prClass').onchange = renderPromote;
   $('prBtn').onclick = async () => {
     const ids = [...$('prList').querySelectorAll('input:checked')].map(x => x.value), c = $('prClass').value;
+    const to = $('prTo').value;
     if (!ids.length) return alert('শ্রেণি ও শিক্ষার্থী নির্বাচন করুন।');
-    if (!confirm(`${c}: ${ids.length} জনকে উন্নীত করবেন?`)) return;
+    if (!to || to === c) return alert('অন্য একটি শ্রেণি নির্বাচন করুন, যেখানে উন্নীত করবেন।');
+    if (!confirm(`${c} থেকে ${to}: ${ids.length} জনকে উন্নীত করবেন?`)) return;
     $('prBtn').disabled = true;
-    const r = await secure({ action: 'promote_class', pin: $('prPin').value.trim(), fromClass: c, ids });
+    const r = await secure({ action: 'transfer_class', pin: $('prPin').value.trim(), fromClass: c, toClass: to, ids });
     $('prBtn').disabled = false;
-    if (r) { alert(r.message); $('prList').innerHTML = ''; $('prClass').value = ''; loadStudents(); }
+    if (r) { alert(r.message); $('prList').innerHTML = ''; $('prClass').value = ''; $('prTo').value = ''; loadStudents(); }
   };
 
   // ফি ইতিহাস
@@ -3503,6 +3546,7 @@
     ['2027-12-16', '', 'বিজয় দিবস'], ['2027-12-25', '', 'বড়দিন']
   ];
   let saved = [];
+  window.isOffDay = d => new Date(d + 'T00:00:00Z').getUTCDay() === 5 || all().some(h => d >= h.from && d <= h.to);
   try { saved = JSON.parse(localStorage.getItem('mlisHolidays') || '[]'); } catch (e) {}
   const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dhaka' }).format(new Date());
   const shift = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
@@ -3589,7 +3633,7 @@
   pane.innerHTML = '<div class="card"><h4 id="edHead"></h4><div id="edFilter"><select id="edClass"></select><input type="search" id="edFind" placeholder="আইডি নম্বর বা নাম লিখে সার্চ করুন"></div><select id="edWho"></select><div id="edFields"></div><input type="password" id="edPin" placeholder="Admin PIN"><button type="button" id="edSave" class="success-btn">পরিবর্তন সেভ করুন</button></div>';
   document.querySelector('.tab-pane').parentNode.appendChild(pane);
   const F = {
-    student: [['name','নাম'],['cls','শ্রেণি'],['section','শাখা'],['roll','রোল'],['father','পিতার নাম'],['mother','মাতার নাম'],['mobile','মোবাইল'],['address','ঠিকানা'],['gender','লিঙ্গ']],
+    student: [['name','নাম'],['cls','শ্রেণি'],['section','শাখা'],['roll','রোল'],['father','পিতার নাম'],['mother','মাতার নাম'],['mobile','মোবাইল'],['address','ঠিকানা'],['gender','লিঙ্গ'],['dob','জন্ম তারিখ'],['birthReg','জন্মনিবন্ধন নম্বর']],
     teacher: [['name','নাম'],['subject','বিষয়'],['father','পিতার নাম'],['mother','মাতার নাম'],['mobile','মোবাইল'],['address','ঠিকানা']]
   };
   let type = 'student', people = [], cur = null, photo = '';
@@ -3603,7 +3647,7 @@
       document.body.appendChild(s);
     });
   }
-  const CLS = ['Play','Nursery','Class 1','Class 2','Class 3','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
+  const CLS = ['Play','Nursery','Class 1','Class 2','Class 3','আরবি জামাত','হেফজ খানা','Class 4-উর্দু','Class 5-ফার্সি','Class 6-মিজান','Class 7-নাহবেমীর','হেদায়েতেন্নাহু','সরহে বেকায়া'];
   const en = v => String(v || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase().trim();
   $('edClass').add(new Option('-- সকল শ্রেণি --', ''));
   CLS.forEach(c => $('edClass').add(new Option(c, c)));
@@ -3635,7 +3679,7 @@
     const box = $('edFields'); box.innerHTML = '';
     if (!cur) return;
     const add = (label, el) => { const d = document.createElement('div'); d.className = 'form-group'; const l = document.createElement('label'); l.textContent = label; d.append(l, el); box.appendChild(d); };
-    F[type].forEach(([k, label]) => { const i = document.createElement('input'); i.id = 'ed_' + k; i.value = cur[k] || ''; add(label, i); });
+    F[type].forEach(([k, label]) => { const i = document.createElement('input'); i.id = 'ed_' + k; if (k === 'dob' && /^(\d{4}-\d{2}-\d{2})?$/.test(cur[k] || '')) i.type = 'date'; if (k === 'birthReg') { i.inputMode = 'numeric'; i.maxLength = 17; i.oninput = () => enforceEnglishDigits(i); } i.value = cur[k] || ''; add(label, i); });
     const img = document.createElement('img'); img.style.cssText = 'width:80px;height:90px;object-fit:cover;display:' + (cur.photoUrl ? 'block' : 'none'); if (cur.photoUrl) img.src = cur.photoUrl;
     const file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*';
     file.onchange = async () => { if (!file.files[0]) return; photo = await compressFileToLowRes(file.files[0], 'edStatus'); img.src = photo; img.style.display = 'block'; };
@@ -3784,31 +3828,74 @@
 </script>
 <style>
 #pub[hidden]{display:none}
-#pub{position:fixed;inset:0;z-index:99999;overflow:auto;background:#fbfcfe;color:#17243a;font:16px/1.7 'Hind Siliguri',sans-serif;--c:#12325b}
-#pub h1,#pub h2{font-family:'Noto Serif Bengali',serif;line-height:1.35;margin:0 0 12px}
-#pub .bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 6%;border-bottom:4px solid #c99a2e}
-#pub .hero{background:var(--c);color:#fff;padding:64px 6%}#pub h1{font-size:clamp(28px,6vw,52px)}
-#pub section{padding:36px 6%;max-width:880px;margin:auto}#pub p{white-space:pre-line}
-#pub li{padding:10px 0;border-bottom:1px solid #dbe2ee}#pub ul{padding:0;list-style:none}
-#pub .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}#pub .pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+#pub{position:fixed;inset:0;z-index:99999;overflow:auto;scroll-behavior:smooth;background:#f4f6fb;color:#17243a;font:16px/1.75 'Hind Siliguri',sans-serif;--c:#12325b;--g:#e2b04a}
+#pub h1,#pub h2,#pub h3{font-family:'Noto Serif Bengali',serif;line-height:1.4;margin:0 0 12px}
+#pub h2{color:var(--c);font-size:26px}#pub h2:after{content:'';display:block;width:56px;height:4px;background:var(--g);margin-top:6px}
+#pub .top{background:var(--c);color:#fff;font-size:14px;padding:5px 5%;display:flex;gap:18px;flex-wrap:wrap}#pub .top a{color:#fff}
+#pub .bar{position:sticky;top:0;z-index:3;background:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 5%;border-bottom:3px solid var(--g)}
+#pub .brand{font:700 20px 'Noto Serif Bengali',serif;color:var(--c)}#pub .brand:before{content:'☾';color:var(--g);font-size:28px;margin-right:8px}
+#pub nav{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;max-width:100%}#pub nav a{color:var(--c);text-decoration:none;font-weight:600}
+#pub .hero{position:relative;height:clamp(340px,62vh,560px);background:var(--c);overflow:hidden;color:#fff}
+#pub .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}#pub .slide.on{opacity:1}
+#pub .cap{position:absolute;inset:auto 0 0;padding:70px 5% 40px;background:linear-gradient(transparent,rgba(5,15,35,.88))}#pub .cap h1{font-size:clamp(26px,5vw,46px)}#pub .cap p{margin:0 0 12px}
+#pub .dots{position:absolute;bottom:10px;right:5%;display:flex;gap:8px}#pub .dots button{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:none;padding:0;cursor:pointer}#pub .dots button.on{background:var(--g)}
+#pub section{padding:44px max(5%,calc(50% - 480px));scroll-margin-top:100px}#pub section:nth-of-type(even){background:#fff}
+#pub p{white-space:pre-line}#pub ul{padding:0;list-style:none}#pub li{padding:9px 0 9px 22px;border-bottom:1px solid #dbe2ee;position:relative}#pub li:before{content:'◆';color:var(--g);position:absolute;left:0}
+#pub .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}#pub .pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+#pub footer{background:var(--c);color:#fff;text-align:center;padding:28px 5%;border-top:4px solid var(--g)}
+@media(prefers-reduced-motion:reduce){#pub{scroll-behavior:auto}#pub .slide{transition:none}}
 #pub input,#pub select,#pub textarea,#loginBox input,#tab-website input,#tab-website textarea{width:100%;box-sizing:border-box;padding:11px;margin:5px 0;border:1px solid #b8c4d8;border-radius:6px;font:inherit;background:#fff;color:#17243a}
+#pub .arow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:12px}#pub #applyForm label{display:block;font-weight:600}#pub #applyForm input,#pub #applyForm select{font-weight:400}
+#pub #applyVideo{display:block;width:100%;max-height:220px;background:#000;border-radius:8px}#pub #applyPreview{display:block;width:120px;height:135px;object-fit:cover;border-radius:8px;margin:6px 0}#pub #applyVideo[hidden],#pub #applyPreview[hidden]{display:none}#pub .asubmit{display:block;width:100%;margin-top:10px}
 .wbtn{background:#12325b;color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer;margin:4px 4px 4px 0}
 #loginBox{border:0;border-radius:10px;padding:22px;width:min(340px,86vw)}
 body.role-teacher .bottom-nav .nav-btn:not([data-tab^="scanner"]),body.role-teacher #homeTopbar{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@700&display=swap">
 <div id="pub">
- <div class="bar"><strong data-s="name"></strong><span><a href="#apply" data-go="apply">ভর্তি আবেদন</a> &nbsp; <button class="wbtn" id="openLogin">অ্যাপে লগইন</button></span></div>
- <div class="hero"><h1 data-s="headline"></h1><p data-s="intro"></p></div>
- <section><h2>নোটিশ বোর্ড</h2><ul id="pubNotices"></ul></section>
- <section><h2>আমাদের সম্পর্কে</h2><p data-s="about"></p></section>
- <section><h2>ক্যাম্পাস</h2><div class="pics" id="pubPics"></div></section>
+ <div class="top"><span data-s="phone"></span><span data-s="email"></span><span data-s="hours"></span></div>
+ <div class="bar"><strong class="brand" data-s="name"></strong>
+  <nav><a href="#about">পরিচিতি</a><a href="#academic">শিক্ষা কার্যক্রম</a><a href="#notice">নোটিশ</a><a href="#gallery">গ্যালারি</a><a href="#apply">ভর্তি</a><a href="#contact">যোগাযোগ</a></nav>
+  <button class="wbtn" id="openLogin">অ্যাপে লগইন</button></div>
+ <div class="hero"><div id="slides"></div><div class="cap"><h1 data-s="headline"></h1><p data-s="intro"></p><button class="wbtn" data-go="apply">ভর্তি আবেদন করুন</button></div><div class="dots" id="dots"></div></div>
+ <section id="notice"><h2>নোটিশ বোর্ড</h2><ul id="pubNotices"></ul></section>
+ <section id="about" data-need="about"><h2>আমাদের সম্পর্কে</h2><p data-s="about"></p></section>
+ <section id="head" data-need="message"><h2>প্রতিষ্ঠান প্রধানের বাণী</h2><p data-s="message"></p></section>
+ <section id="mission" data-need="mission"><h2>লক্ষ্য ও উদ্দেশ্য</h2><p data-s="mission"></p></section>
+ <section id="academic" data-need="academics"><h2>শিক্ষা কার্যক্রম</h2><ul data-list="academics"></ul></section>
+ <section id="facility" data-need="facilities"><h2>আমাদের সুবিধাসমূহ</h2><ul data-list="facilities"></ul></section>
+ <section id="teachers" data-need="staff"><h2>শিক্ষকমণ্ডলী</h2><ul data-list="staff"></ul></section>
+ <section id="rules" data-need="admission"><h2>ভর্তির নিয়ম ও ফি</h2><p data-s="admission"></p></section>
+ <section id="calendar" data-need="calendar"><h2>একাডেমিক ক্যালেন্ডার</h2><ul data-list="calendar"></ul></section>
+ <section id="success" data-need="achievements"><h2>সাফল্য ও অর্জন</h2><ul data-list="achievements"></ul></section>
+ <section id="gallery"><h2>ফটো গ্যালারি</h2><div class="pics" id="pubPics"></div></section>
  <section id="apply"><h2>ভর্তি আবেদন</h2>
-  <form id="applyForm"><input name="name" placeholder="শিক্ষার্থীর নাম" required><select name="cls" required></select>
-  <select name="gender"><option>ছাত্র</option><option>ছাত্রী</option></select><input name="father" placeholder="পিতার নাম"><input name="mother" placeholder="মাতার নাম">
-  <input name="mobile" inputmode="tel" placeholder="অভিভাবকের মোবাইল (01XXXXXXXXX)" required><textarea name="address" placeholder="ঠিকানা"></textarea>
-  <input name="website" tabindex="-1" autocomplete="off" style="display:none"><button class="wbtn">আবেদন জমা দিন</button></form><p id="applyMsg" role="status"></p></section>
- <section><h2>যোগাযোগ</h2><p data-s="contact"></p></section>
+  <form id="applyForm">
+   <div class="arow">
+    <label>Student ID (অটো জেনারেট)<input value="ভর্তির সময় দেওয়া হবে" readonly></label>
+    <label>ভর্তির তারিখ<input type="date" name="admitDate"></label>
+   </div>
+   <label>শিক্ষার্থীর পূর্ণ নাম (শুধু বাংলা) *<input name="name" placeholder="বাংলায় নাম লিখুন" data-bn required></label>
+   <div class="arow">
+    <label>ছাত্র নাকি ছাত্রী *<select name="gender" required><option selected>ছাত্রী</option><option>ছাত্র</option></select></label>
+    <label>শ্রেণি *<select name="cls" required></select></label>
+    <label>জন্ম তারিখ<input type="date" name="dob"></label>
+    <label>জন্মনিবন্ধন নম্বর (শুধু ইংরেজি সংখ্যা)<input name="birthReg" inputmode="numeric" maxlength="17" data-num></label>
+    <label>পিতার নাম (শুধু বাংলা)<input name="father" data-bn></label>
+    <label>মাতার নাম (শুধু বাংলা)<input name="mother" data-bn></label>
+    <label>রোল নম্বর (শুধু ইংরেজি সংখ্যা)<input name="roll" inputmode="numeric" data-num placeholder="জানা না থাকলে খালি রাখুন"></label>
+    <label>শাখা / Section *<select name="section" required><option selected>প্রভাতি শাখা</option><option>দিবা শাখা</option></select></label>
+   </div>
+   <label>অভিভাবকের মোবাইল (শুধু ইংরেজি সংখ্যা) *<input name="mobile" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" data-num required></label>
+   <label>ঠিকানা (শুধু বাংলা)<input name="address" data-bn></label>
+   <label>ছাত্র/ছাত্রীর ছবি<input type="file" id="applyPhoto" accept="image/*"></label>
+   <button type="button" class="wbtn" id="applyCamOpen">ক্যামেরায় ছবি তুলুন</button><button type="button" class="wbtn" id="applyCamClose">ক্যামেরা বন্ধ</button>
+   <video id="applyVideo" playsinline autoplay muted hidden></video>
+   <button type="button" class="wbtn" id="applyCapture" hidden>এই ছবিটি নিন</button>
+   <img id="applyPreview" alt="ছবির প্রিভিউ" hidden>
+   <input name="website" tabindex="-1" autocomplete="off" style="display:none"><button type="submit" class="wbtn asubmit">আবেদন জমা দিন</button></form><p id="applyMsg" role="status"></p></section>
+ <section id="contact"><h2>যোগাযোগ</h2><p data-s="contact"></p><p><a data-link="map" target="_blank" rel="noopener">গুগল ম্যাপে দেখুন</a></p><p><a data-link="facebook" target="_blank" rel="noopener">ফেসবুক পেজ</a></p></section>
+ <footer>© <span data-s="name"></span><div>কারিগরি সহায়তায়: নিরঝুম কম্পিউটার এন্ড ফটোকপি<br>মোবাইল: <a href="tel:01741372180" style="color:inherit">01741372180</a></div></footer>
 </div>
 <dialog id="loginBox"><form id="loginForm"><h3>অ্যাপে লগইন</h3><input name="id" placeholder="admin অথবা শিক্ষক আইডি" required><input name="password" type="password" placeholder="পাসওয়ার্ড" required><button class="wbtn">লগইন</button><button type="button" class="wbtn" onclick="loginBox.close()">বন্ধ</button><p id="loginMsg" role="status"></p></form></dialog>
 <script>
@@ -3816,8 +3903,8 @@ body.role-teacher .bottom-nav .nav-btn:not([data-tab^="scanner"]),body.role-teac
   const $ = id => document.getElementById(id);
   const api = async body => (await fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })).json();
   const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ''; if (cls) e.className = cls; return e; };
-  const def = { name: 'Hazrat Sumaiya (R.) Woman Madrasa', headline: 'সুমাইয়া মাদ্রাসায় স্বাগতম', intro: 'ভর্তি আবেদন এখন অনলাইনে।', about: '', notices: '', contact: '', color: '#12325b', closed: false };
-  const labels = { name: 'স্কুলের নাম', headline: 'প্রধান শিরোনাম', intro: 'ছোট পরিচিতি', about: 'আমাদের সম্পর্কে', notices: 'নোটিশ (প্রতি লাইনে একটি)', contact: 'ঠিকানা ও ফোন' };
+  const def = { name: 'Hazrat Sumaiya (R.) Woman Madrasa', headline: 'সুমাইয়া মাদ্রাসায় স্বাগতম', intro: 'ভর্তি আবেদন এখন অনলাইনে।', about: '', notices: '', contact: '', message: '', mission: '', academics: '', facilities: '', staff: '', admission: '', calendar: '', achievements: '', phone: '', email: '', hours: '', map: '', facebook: '', color: '#12325b', closed: false };
+  const labels = { name: 'স্কুলের নাম', headline: 'প্রধান শিরোনাম', intro: 'ছোট পরিচিতি', about: 'আমাদের সম্পর্কে', notices: 'নোটিশ (প্রতি লাইনে একটি)', contact: 'ঠিকানা', message: 'প্রতিষ্ঠান প্রধানের বাণী (শেষে নাম লিখুন)', mission: 'লক্ষ্য ও উদ্দেশ্য', academics: 'শিক্ষা কার্যক্রম (প্রতি লাইনে একটি)', facilities: 'সুবিধাসমূহ (প্রতি লাইনে একটি)', staff: 'শিক্ষকমণ্ডলী (প্রতি লাইনে নাম ও পদবি)', admission: 'ভর্তির নিয়ম ও ফি', calendar: 'ক্যালেন্ডার ও ছুটি (প্রতি লাইনে একটি)', achievements: 'সাফল্য (প্রতি লাইনে একটি)', phone: 'ফোন', email: 'ইমেইল', hours: 'অফিস সময়', map: 'গুগল ম্যাপ লিংক', facebook: 'ফেসবুক লিংক' };
   let site = def, role = localStorage.getItem('mlisRole'), device = localStorage.getItem('mlisDevice');
   if (!device) { device = 'D' + Date.now() + Math.random().toString(36).slice(2); localStorage.setItem('mlisDevice', device); }
   const logout = () => { localStorage.removeItem('mlisToken'); localStorage.removeItem('mlisRole'); location.reload(); };
@@ -3825,29 +3912,89 @@ body.role-teacher .bottom-nav .nav-btn:not([data-tab^="scanner"]),body.role-teac
   function paint() {
     document.querySelectorAll('[data-s]').forEach(e => e.textContent = site[e.dataset.s] || '');
     $('pub').style.setProperty('--c', site.color);
+    const lines = k => String(site[k] || '').split('\n').filter(Boolean);
+    document.querySelectorAll('[data-list]').forEach(u => u.replaceChildren(...lines(u.dataset.list).map(t => el('li', t))));
+    document.querySelectorAll('[data-need]').forEach(x => x.hidden = !String(site[x.dataset.need] || '').trim());
+    document.querySelectorAll('[data-link]').forEach(a => { const v = String(site[a.dataset.link] || '').trim(); a.parentNode.hidden = !/^https:\/\//i.test(v); a.href = a.parentNode.hidden ? '#' : v; });
+    document.querySelectorAll('#pub nav a').forEach(a => { const t = $(a.hash.slice(1)); a.hidden = !!(t && t.hidden); });
     const list = String(site.notices || '').split('\n').filter(Boolean);
     $('pubNotices').replaceChildren(...(list.length ? list : ['এখন কোনো নোটিশ নেই।']).map(t => el('li', t)));
     $('applyForm').hidden = !!site.closed;
     if (site.closed) $('applyMsg').textContent = 'এখন ভর্তি আবেদন বন্ধ আছে।';
   }
+  let slideNo = 0, timer;
+  function show(n) {
+    const a = $('slides').children; if (!a.length) return;
+    slideNo = (n + a.length) % a.length;
+    [...a].forEach((x, i) => x.classList.toggle('on', i === slideNo));
+    [...$('dots').children].forEach((x, i) => x.classList.toggle('on', i === slideNo));
+  }
+  function slideshow(photos) {
+    const list = photos.slice(0, 7); clearInterval(timer);
+    $('slides').replaceChildren(...list.map(p => { const i = el('img', '', 'slide'); i.src = p.src; i.alt = p.caption || ''; return i; }));
+    $('dots').replaceChildren(...(list.length > 1 ? list : []).map((p, n) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'ছবি ' + (n + 1)); b.onclick = () => show(n); return b; }));
+    show(0); if (list.length > 1) timer = setInterval(() => show(slideNo + 1), 4500);
+  }
+
   window.handleSiteData = r => {
     if (!r.success) return;
-    site = Object.assign({}, def, r.site); paint();
+    site = Object.assign({}, def, r.site); paint(); slideshow(r.photos);
+    $('gallery').hidden = !r.photos.length;
     $('pubPics').replaceChildren(...r.photos.map(p => { const i = el('img'); i.src = p.src; i.alt = p.caption; return i; }));
     if ($('siteForm')) fill();
   };
   const fill = () => { const f = $('siteForm'); for (const k in def) if (k === 'closed') f[k].checked = site[k]; else f.elements[k].value = site[k]; };
 
-  document.querySelector('[data-go]').onclick = e => { e.preventDefault(); $('apply').scrollIntoView(); };
+  document.querySelectorAll('[data-go], #pub nav a').forEach(b => b.onclick = e => { e.preventDefault(); $(b.dataset.go || b.hash.slice(1)).scrollIntoView(); });
   $('openLogin').onclick = () => $('loginBox').showModal();
   const classes = () => $('applyForm').cls.innerHTML = $('admitClass').innerHTML;
   classes();
+  let applyPhoto = '', applyStream = null;
+  const today = () => new Date(Date.now() + 6 * 36e5).toISOString().slice(0, 10);
+  const camStop = () => {
+    if (applyStream) applyStream.getTracks().forEach(t => t.stop());
+    applyStream = null; $('applyVideo').srcObject = null; $('applyVideo').hidden = $('applyCapture').hidden = true;
+  };
+  const setPhoto = (source) => {
+    const c = document.createElement('canvas'); c.width = 160; c.height = 180;
+    c.getContext('2d').drawImage(source, 0, 0, 160, 180);
+    applyPhoto = c.toDataURL('image/jpeg', 0.5);
+    $('applyPreview').src = applyPhoto; $('applyPreview').hidden = false;
+  };
+  const clearApply = () => {
+    camStop(); applyPhoto = ''; $('applyPreview').hidden = true;
+    $('applyForm').elements.admitDate.value = today();
+  };
+  $('applyForm').elements.admitDate.value = today();
+  $('applyForm').addEventListener('input', e => {
+    const i = e.target;
+    if (i.hasAttribute('data-num')) i.value = i.value.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^0-9]/g, '');
+    if (i.hasAttribute('data-bn') && /[A-Za-z0-9]/.test(i.value)) {
+      i.value = i.value.replace(/[A-Za-z0-9]/g, '');
+      $('applyMsg').textContent = 'এই ঘরে শুধু বাংলায় লিখুন।';
+    }
+  });
+  $('applyPhoto').onchange = async e => {
+    const file = e.target.files[0]; if (!file) return;
+    try { const bmp = await createImageBitmap(file); setPhoto(bmp); bmp.close(); }
+    catch (x) { $('applyMsg').textContent = 'ছবিটি নেওয়া যায়নি। অন্য ছবি দিন।'; }
+    e.target.value = '';
+  };
+  $('applyCamOpen').onclick = async () => {
+    camStop();
+    try {
+      applyStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      $('applyVideo').srcObject = applyStream; $('applyVideo').hidden = $('applyCapture').hidden = false;
+    } catch (x) { $('applyMsg').textContent = 'ক্যামেরা চালু করা যায়নি।'; }
+  };
+  $('applyCamClose').onclick = camStop;
+  $('applyCapture').onclick = () => { if ($('applyVideo').videoWidth) { setPhoto($('applyVideo')); camStop(); } };
   $('applyForm').onsubmit = async e => {
     e.preventDefault();
-    const f = e.target, btn = f.querySelector('button'); btn.disabled = true;
+    const f = e.target, btn = f.querySelector('[type=submit]'); btn.disabled = true;
     try {
-      const r = await api(Object.assign(Object.fromEntries(new FormData(f)), { action: 'apply', device }));
-      $('applyMsg').textContent = r.message; if (r.success) f.reset();
+      const r = await api(Object.assign(Object.fromEntries(new FormData(f)), { action: 'apply', device, photoBase64: applyPhoto }));
+      $('applyMsg').textContent = r.message; if (r.success) { f.reset(); clearApply(); }
     } catch (x) { $('applyMsg').textContent = 'সংযোগ নেই। আবার চেষ্টা করুন।'; }
     btn.disabled = false;
   };
@@ -3874,13 +4021,18 @@ body.role-teacher .bottom-nav .nav-btn:not([data-tab^="scanner"]),body.role-teac
     if (!r.success) return box.textContent = r.message;
     box.replaceChildren(...(r.list.length ? r.list : []).map(a => {
       const d = el('div', '', 'card');
-      d.append(el('strong', a[2] + ' (' + a[3] + ')'), el('div', [a[1], a[8], 'পিতা: ' + a[4], 'মাতা: ' + a[5], a[6], a[7]].join(', ')));
+      d.append(el('strong', a[2] + ' (' + a[3] + ')'), el('div', [a[1], a[8], 'পিতা: ' + a[4], 'মাতা: ' + a[5], a[6], a[7], a[12] && 'জন্ম তারিখ: ' + a[12], a[13] && 'জন্মনিবন্ধন: ' + a[13], a[14] && 'রোল: ' + a[14], a[15]].filter(Boolean).join(', ')));
+      if (a[16]) { const img = el('img'); img.src = a[16]; img.alt = 'ছবি'; img.style.cssText = 'display:block;width:80px;border-radius:6px'; d.append(img); }
       const act = (label, fn) => { const b = el('button', label, 'wbtn'); b.onclick = fn; d.append(b); };
       const close = async status => { await api({ action: 'close_application', appId: a[0], status }); loadApps(); };
       act('ভর্তি ফর্মে নিন', () => {
         switchTab('admit');
         const set = { admitName: a[2], admitClass: a[3], admitFather: a[4], admitMother: a[5], admitMobile: a[6], admitAddress: a[7] };
         for (const k in set) $(k).value = set[k];
+        const more = { admitGender: a[8], admitDate: a[11], admitDob: a[12], admitBirthReg: a[13], admitRoll: a[14], admitSection: a[15] };
+        for (const k in more) $(k).value = more[k] || (k === 'admitGender' ? 'ছাত্রী' : k === 'admitSection' ? 'প্রভাতি শাখা' : k === 'admitDate' ? today() : '');
+        admitPhotoBase64 = a[16] || '';
+        $('photoPreview').src = admitPhotoBase64; $('photoPreview').style.display = admitPhotoBase64 ? 'block' : 'none';
       });
       act('ভর্তি হয়েছে', () => confirm('তালিকা থেকে সরাবেন?') && close('ভর্তি'));
       act('বাতিল', () => confirm('আবেদনটি বাতিল করবেন?') && close('বাতিল'));
@@ -3894,11 +4046,12 @@ body.role-teacher .bottom-nav .nav-btn:not([data-tab^="scanner"]),body.role-teac
     pane.innerHTML = '<div class="card"><h4>ভর্তি আবেদন</h4><div id="appList"></div></div><div class="card"><h4>ওয়েবসাইট সম্পাদনা</h4><form id="siteForm"></form><small>ওয়েবসাইটের ছবি হোম পেজের স্লাইডার থেকে যোগ বা মুছুন।</small></div><div class="card" id="secBox"></div>';
     $('tab-dashboard').after(pane);
     const f = $('siteForm');
-    for (const k in labels) { const i = el(['about', 'notices', 'contact', 'intro'].includes(k) ? 'textarea' : 'input'); i.name = k; f.append(el('label', labels[k]), i); }
+    for (const k in labels) { const i = el(!['name', 'headline', 'phone', 'email', 'hours', 'map', 'facebook'].includes(k) ? 'textarea' : 'input'); i.name = k; f.append(el('label', labels[k]), i); }
     f.insertAdjacentHTML('beforeend', '<label>রং <input type="color" name="color" style="height:44px"></label><label><input type="checkbox" name="closed" style="width:auto"> ভর্তি আবেদন বন্ধ রাখুন</label><br><button class="wbtn">ওয়েবসাইটে প্রকাশ করুন</button>');
     f.onsubmit = async e => {
       e.preventDefault();
       const s = {}; for (const k in def) s[k] = k === 'closed' ? f[k].checked : f.elements[k].value;
+      if (new Blob([JSON.stringify(s)]).size > 8500) return alert('লেখা বেশি বড় হয়ে গেছে। কিছুটা ছোট করুন।');
       const r = await api({ action: 'save_site', site: s }); alert(r.message);
       if (r.success) { site = s; paint(); }
     };
@@ -3907,6 +4060,13 @@ body.role-teacher .bottom-nav .nav-btn:not([data-tab^="scanner"]),body.role-teac
       $('pub').hidden = false; $('openLogin').textContent = 'অ্যাপে ফিরুন'; $('openLogin').onclick = () => $('pub').hidden = true;
     };
     pane.prepend(view);
+    const pics = el('button', '🖼️ স্লাইড শোর ছবি যোগ/মুছুন', 'wbtn'); pics.type = 'button';
+    pics.onclick = () => {
+      switchTab('scanner', document.querySelector('.bottom-nav .nav-btn[data-tab^="scanner"]'));
+      const card = $('sliderManagerCard'); if (card.style.display === 'none') toggleSliderManager();
+      card.scrollIntoView();
+    };
+    pane.prepend(pics);
     const sec = $('secBox'); passwordBox(sec);
     const tid = el('input'); tid.placeholder = 'শিক্ষক আইডি';
     const reset = el('button', 'শিক্ষকের পাসওয়ার্ড ১২৩৪ করুন', 'wbtn');
